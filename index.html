@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Perfecto DZ | أونسومبل ARMANI</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -46,10 +46,12 @@ input::placeholder{color:#555;font-weight:400}
 select option{background:#fff;color:#000}
 #colorf{background:var(--gold)}
 input:focus,select:focus{outline:3px solid #fff;outline-offset:2px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row>*,form>*{min-width:0}
 .opts{display:flex;gap:8px;flex-wrap:wrap}
 .opts label{flex:1;min-width:70px}
-.opts input{position:absolute;opacity:0}
+.opts label{position:relative}
+.opts input{position:absolute;top:0;right:0;opacity:0;width:1px;height:1px;min-height:0;padding:0;margin:0;border:0;pointer-events:none}
 .opts span{background:#000;display:block;text-align:center;font-size:1.05rem;font-weight:700;padding:12px;border:1px solid var(--line);border-radius:10px;color:var(--txt);cursor:pointer}
 .opts input:checked+span{border-color:var(--gold);background:var(--gold);color:#000}
 .opts input:focus-visible+span{outline:2px solid var(--gold)}
